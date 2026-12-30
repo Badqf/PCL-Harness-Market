@@ -63,8 +63,8 @@ https://raw.githubusercontent.com/Badqf/PCL-Harness-Market/main/index.json
 
 镜像策略：
 
-- `preferMirror = true`：`ghfast.top` → `gh-proxy.com` → 原地址；
-- `preferMirror = false`：原地址 → 镜像；
+- **索引请求**：始终先试官方 raw，失败时自动回退到 `ghfast.top` → `gh-proxy.com`（不受 `preferMirror` 影响）；
+- **安装包与自更新（`update.json`）**：`preferMirror = true` 时按 `ghfast.top` → `gh-proxy.com` → 原地址尝试；`preferMirror = false` 时按原地址 → 镜像尝试；
 - 回环地址与镜像主机本身不再套镜像，避免递归与本地调试被改写。
 
 缓存位置（无需 `files` 权限，均在 `Host.DataFolder` 内）：
@@ -75,7 +75,7 @@ https://raw.githubusercontent.com/Badqf/PCL-Harness-Market/main/index.json
 | `cache\index.meta` | 索引 URL 与抓取时间 |
 | `packages\<id>-<version>.pclplugin` | 下载成功的安装包 |
 
-索引 10 分钟内非强制刷新直接回缓存；网络失败时回退缓存并附加警告，无缓存才报错。
+索引 3 分钟内非强制刷新直接回缓存；网络失败时回退缓存并附加警告，无缓存才报错。
 
 > 缓存文件名刻意不使用 `.json`。宿主的 `FileSystemWatcher("*.json")` 会递归监听插件
 > 根目录，任何 `data\**\*.json` 写入都会触发热重载，导致市场自己重载自己。改用
@@ -88,7 +88,7 @@ https://raw.githubusercontent.com/Badqf/PCL-Harness-Market/main/index.json
 2. **新装**：宿主导入后保持禁用，市场提示「已安装，默认未启用」，由用户显式启用。
 3. **更新**：覆盖安装保留 data 与设置。3.7.4 起，若旧版本正在运行，宿主把新目录放进
    `Plugins\.pending\<id>` 并返回 `NeedRestart`，重启时替换；未运行时直接替换。
-4. **卸载**：宿主先禁用，再把插件目录移到 `Plugins\.trash\<id>-<timestamp>`，保留
+4. **卸载**：宿主先禁用，再把插件目录移到系统回收站（PCL Harness 3.9.1+；旧宿主为 `Plugins\.trash\<id>-<timestamp>`），保留
    data 与设置。
 
 ### 加载锁与待生效队列
@@ -131,7 +131,7 @@ https://raw.githubusercontent.com/Badqf/PCL-Harness-Market/main/index.json
 - 右侧：状态文本 + 下载进度条 + 安装/更新、启用/禁用、卸载、详情；收藏为右下角文字链；
 - 自更新卡：控制卡下方，仅在有新版本或待重启更新时出现；显示「更新」或「立即重启」。
 - 分类与计数只针对索引条目：发现=索引总数，收藏=索引中已收藏，已安装/已禁用=索引中
-  已安装条目的启用状态；索引外的本地插件不在市场里出现，交给「插件」页；
+  已安装条目的启用状态，可更新=索引中已安装且低于最新版本的条目；索引外的本地插件不在市场里出现，交给「插件」页；
 - 操作均经 `Host.Ask` 确认；进行中的条目用 `BusyIds` 禁用按钮，完成后统一重渲染。
 
 设置项由宿主渲染并自动持久化：`indexUrl`、`preferMirror`、`autoRefresh`。

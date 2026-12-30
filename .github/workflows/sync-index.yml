@@ -39,4 +39,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.json index/plugins
           git commit -m "chore: sync plugin release metadata"
+          git pull --rebase origin main
           git push

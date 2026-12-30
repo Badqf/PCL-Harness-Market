@@ -43,7 +43,7 @@
 
 ## 使用
 
-- 顶部搜索框按名称、作者、标签过滤；分类标签横向切换「发现 / 收藏 / 已安装 / 已禁用」。
+- 顶部搜索框按名称、作者、标签过滤；分类标签横向切换「发现 / 收藏 / 已安装 / 已禁用 / 可更新」。
 - 「刷新」立即拉取索引；卡片右侧「…」展开描述、更新说明与主页链接，再点「‹」收起。
 - 安装完成后插件**默认不启用**，需要手动点「启用」——启用等于运行插件代码。
 - 更新正在运行的插件时，3.7.4+ 会把新版本放进待生效队列；完成后按提示点「立即重启」即可加载新版本。3.7.3 需要手动禁用、重启启动器后再更新。
@@ -136,8 +136,8 @@ GitHub Release 来源的条目可以交给
 
 ## 下载量
 
-发现页暂不显示下载量：当前插件包走仓库直链，GitHub 不提供按文件的下载计数，不能凭空伪造数字。完整方案（一期把包挂到 GitHub Release，由 Action 每天把 `download_count` 烘焙进 `index.json`；二期用 Cloudflare Worker 做趋势）见
-[`docs/DOWNLOAD-STATS.md`](docs/DOWNLOAD-STATS.md)。是否启用、是否迁到 Release 待定。
+索引条目携带 `downloads.total` 时，客户端卡片会显示「下载 N」；缺失时不显示，不伪造 0。目前 `update-downloads.yml` 只汇总本市场仓库的 Release 资产下载计数；`index.json` 中的 4 个条目均为仓库本地包（`download-page`、`link-page`）或托管在外部仓库（`aichat`、`aiplus`），因此当前均不包含 `downloads` 字段。完整方案（一期由 Action 把 Release `download_count` 烘焙进 `index.json`；二期用 Cloudflare Worker 做趋势）见
+[`docs/DOWNLOAD-STATS.md`](docs/DOWNLOAD-STATS.md)。
 
 ## 目录结构
 

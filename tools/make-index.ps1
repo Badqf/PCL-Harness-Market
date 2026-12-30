@@ -55,6 +55,14 @@ function As-Property($Object, [string]$Name) {
     return $prop.Value
 }
 
+function Format-DateString($Value) {
+    if ($null -eq $Value) { return '' }
+    if ($Value -is [datetime] -or $Value -is [datetimeoffset]) {
+        return $Value.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+    }
+    return ([string]$Value).Trim()
+}
+
 $rootFull = [System.IO.Path]::GetFullPath($Root)
 $sourceFull = [System.IO.Path]::GetFullPath((Join-Path $rootFull $SourceDir))
 $outputFull = [System.IO.Path]::GetFullPath((Join-Path $rootFull $Output))
@@ -188,7 +196,7 @@ foreach ($file in $files) {
         [void]$errors.Add("${label}：sha256 必须是 64 位十六进制（或提供 latest.package 自动计算）")
     }
 
-    $publishedAt = [string](As-Property $latest 'publishedAt')
+    $publishedAt = Format-DateString (As-Property $latest 'publishedAt')
     if ([string]::IsNullOrWhiteSpace($publishedAt)) {
         $publishedAt = $file.LastWriteTimeUtc.ToString('yyyy-MM-ddTHH:mm:ssZ')
     }
@@ -223,7 +231,7 @@ foreach ($file in $files) {
         if ([long]::TryParse([string](As-Property $dl 'total'), [ref]$total) -and $total -ge 0) {
             $entry.downloads = [ordered]@{
                 total     = $total
-                updatedAt = [string](As-Property $dl 'updatedAt')
+                updatedAt = Format-DateString (As-Property $dl 'updatedAt')
                 source    = [string](As-Property $dl 'source')
             }
         }
@@ -265,6 +273,25 @@ if ($Check) {
     }
     Write-Host "OK: $($sorted.Count) 个条目通过校验。" -ForegroundColor Green
     exit 0
+}
+
+function Strip-GeneratedAt([string]$Content) {
+    $normalized = $Content -replace "`r`n", "`n"
+    $normalized = [regex]::Replace($normalized, '"generatedAt"\s*:\s*"[^"]*"', '"generatedAt": ""')
+    return $normalized.TrimEnd("`n")
+}
+
+if (Test-Path -LiteralPath $outputFull -PathType Leaf) {
+    try {
+        $existingRaw = [System.IO.File]::ReadAllText($outputFull, [System.Text.Encoding]::UTF8)
+        if ((Strip-GeneratedAt $existingRaw) -eq (Strip-GeneratedAt $text)) {
+            Write-Host "OK: $outputFull 内容无变化，跳过写入（$($sorted.Count) 个条目）" -ForegroundColor Green
+            exit 0
+        }
+    }
+    catch {
+        # 现有文件无法读取时继续重新生成
+    }
 }
 
 $tmp = $outputFull + '.tmp'
