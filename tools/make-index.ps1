@@ -213,6 +213,15 @@ foreach ($file in $files) {
     if ($minLauncher) { $latestOut.minLauncher = $minLauncher }
     if ($maxLauncher) { $latestOut.maxLauncher = $maxLauncher }
 
+    $icon = ([string](As-Property $obj 'icon')).Trim()
+    if ($icon) {
+        $isPreset = $icon -cmatch '^[a-z0-9\-]{1,32}$'
+        $isSvgPath = ($icon.Length -le 2048) -and ($icon -cmatch '^[Mm][0-9A-Za-z\s,\.\-\+]+$')
+        if (-not $isPreset -and -not $isSvgPath) {
+            [void]$errors.Add("${label}：icon「$icon」既不是预设名也不是合法的 SVG Path（长度 ≤ 2048）")
+        }
+    }
+
     $entry = [ordered]@{
         id          = $id
         name        = $name
@@ -225,6 +234,7 @@ foreach ($file in $files) {
         featured    = [bool](As-Property $obj 'featured')
         latest      = $latestOut
     }
+    if ($icon) { $entry.icon = $icon }
     $dl = $downloadsMap[$id]
     if ($null -ne $dl) {
         $total = [long]-1

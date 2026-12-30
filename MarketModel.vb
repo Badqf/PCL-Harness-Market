@@ -102,6 +102,7 @@ Namespace PCLHarness.Market
         Public Property License As String = ""
         Public Property Tags As New List(Of String)
         Public Property Featured As Boolean
+        Public Property Icon As String = ""
         Public Property Latest As MarketRelease
         Public Property Downloads As Long?
 
@@ -142,6 +143,7 @@ Namespace PCLHarness.Market
             Entry.License = MarketJson.AsString(Dict, "license").Trim()
             Entry.Tags = MarketJson.AsStringList(Dict, "tags")
             Entry.Featured = MarketJson.AsBool(Dict, "featured")
+            Entry.Icon = MarketJson.AsString(Dict, "icon").Trim()
             Dim DownloadsValue As Object = Nothing
             If Dict.TryGetValue("downloads", DownloadsValue) AndAlso DownloadsValue IsNot Nothing Then
                 Dim DownloadsDict = MarketJson.AsDict(DownloadsValue)

@@ -12,6 +12,7 @@
     "工具"
   ],
   "featured": false,
+  "icon": "chat",
   "source": {
     "type": "github",
     "repo": "Badqf/PCLH-Ai-chat-Plugin",

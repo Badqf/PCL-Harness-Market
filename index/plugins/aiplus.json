@@ -13,6 +13,7 @@
     "工具"
   ],
   "featured": false,
+  "icon": "spark",
   "source": {
     "type": "github",
     "repo": "yitianzhuangzhu/PCLH-Ai-chatPlus-Plugin",

@@ -1,10 +1,10 @@
 {
     "schema":  1,
-    "version":  "0.1.15",
+    "version":  "0.2.0",
     "minApiVersion":  6,
-    "publishedAt":  "2026-11-28T01:40:00Z",
-    "size":  35276,
-    "sha256":  "672989aed86e4f15c089bcf392177a76e5d928005a4a27a007abdc2a2bd5266c",
-    "download":  "https://github.com/Badqf/PCL-Harness-Market/releases/download/v0.1.15/pcl-harness-market-0.1.15.pclplugin",
-    "notes":  "索引新增插件支持的启动器版本范围；不兼容的插件会变暗并禁用安装/更新。"
+    "publishedAt":  "2026-12-30T14:46:17Z",
+    "size":  54500,
+    "sha256":  "d0dbc503199c960ff85b2cf4b91fda515c5f101eba93f5ed460d77c16d2f3808",
+    "download":  "https://github.com/Badqf/PCL-Harness-Market/releases/download/v0.2.0/pcl-harness-market-0.2.0.pclplugin",
+    "notes":  "重构插件市场界面：自适应单/双列卡片、大矢量图标、精简标签筛选与独立详情页（含兼容性体检与一键全部更新）。"
 }

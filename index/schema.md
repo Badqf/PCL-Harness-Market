@@ -42,6 +42,7 @@ https://raw.githubusercontent.com/Badqf/PCL-Harness-Market/main/index.json
   "license": "PCL 分发有限许可",
   "tags": ["工具", "示例"],
   "featured": false,
+  "icon": "spark",
   "latest": {
     "version": "1.2.0",
     "minApiVersion": 6,
@@ -67,6 +68,7 @@ https://raw.githubusercontent.com/Badqf/PCL-Harness-Market/main/index.json
 | `license` | string | 否 | 许可证名称，例如「PCL 分发有限许可」。 |
 | `tags` | string[] | 否 | 搜索标签，建议 1–5 个。 |
 | `featured` | boolean | 否 | 是否精选；精选条目排在列表前面。 |
+| `icon` | string | 否 | 卡片与详情页的矢量图标：支持内置预设名（`download`、`link`、`chat`、`spark`、`tool`、`plugin`）或 SVG Path 几何字符串（以 `M`/`m` 开头，长度 ≤ 2048）；缺省或无法解析时自动按插件分类回退。 |
 | `latest` | object | 是 | 当前推荐版本。 |
 
 ### `latest`
